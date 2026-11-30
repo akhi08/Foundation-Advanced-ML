@@ -257,6 +257,34 @@ Essentially tied (gap 0.003 is noise). The sweeps (significance weighting, shrin
 | Why does coverage not depend on k? | Eligibility (rated, sim > 0, overlap >= floor) decides if a row has neighbors; k only limits how many. |
 | Why can a stricter overlap floor hurt RMSE? | Fewer rows get neighbor predictions; more rows use the weaker movie-mean fallback. |
 
+## 15. Significance weighting and shrinkage
+```
+w(m, j)  =  sim(m, j) · min( β , overlap(m, j) ) / β          (significance weighting; replaces the overlap floor)
+
+                          Σ w · ( r(u,j) − r̄(j) )
+adjustment  =  ──────────────────────────────          (shrinkage)
+                             Σ w  +  β
+```
+| Symbol | Meaning | Data it uses |
+|---|---|---|
+| sim(m, j) | Similarity of movies m and j | `item_sim_df` |
+| overlap(m, j) | Users who rated both movies | `item_overlap_df` |
+| β (significance) | Overlap cap: 5, 10, 20, 50 | `sig_beta` |
+| Σ w | Total weight of the neighbors (amount of evidence) | neighbors' similarities |
+| β (shrinkage) | 0, 1, 2, 5, 10, 20 | `shrink_beta` |
+
+Examples: significance β = 10: sim 0.9 with overlap 2 -> 0.18; sim 0.6 with overlap 50 -> 0.60. Shrinkage β = 2: one neighbor weight 0.3, centered +1.0 -> 0.3/2.3 = 0.13; Σ w = 10 -> 10/12 = 0.83.
+
+Results (validation, item-item cosine): significance (min overlap 1, coverage 1.000): β 5/10/20/50 -> RMSE 0.923/0.926/0.930/0.937, none beats plain overlap 1 (0.921). Shrinkage: RMSE rises with β toward the movie-mean baseline (1.030); β = 0 reproduces the base row 0.928 / 0.728 / 0.992. Neither helped on this data.
+
+| Question | Short answer |
+|---|---|
+| Why weight by overlap? | Similarity from few shared users is unreliable; the weight gives well-supported neighbors more say. |
+| Why shrink? | Thin evidence should move the prediction less; keeps it near the movie mean. |
+| Does shrinkage affect fallback rows? | No: no neighbors means no adjustment. |
+| Are the best single settings the best combined? | Not guaranteed (interactions). Check by running the combination on validation. |
+| Bug seen: shrink_beta added after the division | It added β stars to predictions (RMSE 1.84); β belongs inside the denominator. |
+
 ## Open questions (add the answers as we go)
 - Why does shrinkage help for sparse neighbors?
 - Why fall back to the movie mean when no neighbor qualifies?
