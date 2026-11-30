@@ -285,6 +285,28 @@ Results (validation, item-item cosine): significance (min overlap 1, coverage 1.
 | Are the best single settings the best combined? | Not guaranteed (interactions). Check by running the combination on validation. |
 | Bug seen: shrink_beta added after the division | It added β stars to predictions (RMSE 1.84); β belongs inside the denominator. |
 
+## 16. Selection and final test (Section D)
+Winner chosen on validation only: item-item cosine, k = 20, min overlap = 1 (validation 0.921 / 0.723 / 1.000). Refit on outer training (`build_tables(outer_train_df)`), scored once on the eligible test rows.
+
+| Model | Val RMSE | Test RMSE | Test MAE | Test coverage |
+|---|---|---|---|---|
+| Global mean | 1.119 | 1.123 | 0.941 | 1.000 |
+| Movie mean | 1.030 | 1.020 | 0.811 | 1.000 |
+| User-user cosine | 0.943 | 0.943 | 0.736 | 1.000 |
+| User-user Pearson | 0.961 | 0.955 | 0.747 | 0.998 |
+| Item-item cosine | 0.928 | 0.918 | 0.718 | 0.993 |
+| Item-item adjusted cosine | 0.931 | 0.917 | 0.716 | 0.993 |
+| **Item-item cosine (tuned)** | 0.921 | **0.912** | **0.715** | 1.000 |
+
+- Tuned model beats the movie mean by 0.108 RMSE (10.6%) and the global mean by 0.211 (18.8%).
+- Test numbers are slightly better than validation for the neighborhood models (outer train has 80% of ratings vs 64%: more overlap, better neighbors). Ranking is stable; item cosine vs adjusted cosine flipped by 0.001 (a tie).
+- Limitations: random holdout (not chronological), one split (no confidence intervals), offline accuracy not business impact.
+
+| Question | Short answer |
+|---|---|
+| Why not switch models after seeing the test table? | The test set is a one-time report. Choosing the model by its test score turns it into a validation set and makes the final number optimistic. |
+| Why did test RMSE improve vs validation? | More training data (80% vs 64%) and a different set of rows; small gaps are noise. |
+
 ## Open questions (add the answers as we go)
 - Why does shrinkage help for sparse neighbors?
 - Why fall back to the movie mean when no neighbor qualifies?
