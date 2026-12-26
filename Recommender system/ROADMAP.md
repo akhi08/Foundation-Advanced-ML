@@ -1,5 +1,15 @@
 # Roadmap: build it one step at a time
 
+## Progress (saved 2026-12-26, last session 2026-12-01)
+**Notebook (Track 1), about 80% done.**
+- Done: Sections A to C, all 6 models, the 4 sweeps (best: item-item cosine, k=20, min_overlap=1, val 0.921 / 0.723 / 1.000; significance and shrinkage did not help), the Section D choice on validation, the `build_tables` refactor (`t_outer`), the single test run, and the two-row comparison (Star Wars 451 ratings vs Midnight Dancers 3).
+- **Resume here:** the top-5 recommendations for one user (skeleton already given): a user near the median, unrated candidates, `predict_item_item` without fallback, `nlargest(5)`, and `explain()` with the top 3 supporting movies. Open check question: why do the user's own ratings of the supporting movies convince more than the predicted number?
+- Then: the cold-start write-up, the parked written pieces (holdout, 4 sweep interpretations, model justification, two-row sentences), the 300 to 500 word summary, the clean-up and rerun, and the HTML export.
+
+**Package (Track 2), about 40% done.**
+- Done and tested: data, config, profiling, splitting, evaluation. `models.py` baselines are written, but their tests are still to do.
+- Left: similarity, neighborhood predictors, tuning, training plus the run record, inference, cli, `stats.py` (stretch), README results, `ruff format`.
+
 Rule for every step: **write the code yourself -> write its tests -> run `python -m pytest -v` -> commit.**
 Each step lists the file, what to build, and the "promises" to test. Source brief: `Dump/Recommender System Exercise/`.
 
