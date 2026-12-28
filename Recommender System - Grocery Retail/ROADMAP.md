@@ -9,7 +9,9 @@ Rule: apply the methods taught in class, in their simplest standard form; extras
 - [x] Load + data checks (75,005 rows, 104 users, 3,412 orders, 7,086 products, no nulls/duplicates)
 - [x] Dataset overview (density 2.49%, top products/departments)
 - [x] Task 1 profile of 1798, 6710, 4962 + repeat-purchase plots
-- [~] Task 2 Smart Basket: set-up, popularity, item-item CF, user-user CF done; content-based, SVD next
+- [x] Task 2 Smart Basket: all 5 methods + own-history reference scored (hits 1798/6710: popularity 0/2, item-item 1/2, user-user k=10 1/3, content-based 0/1, SVD c=20 2/3, own history 3/6)
+- [ ] NEXT: Task 6 best-method comparison (recommended vs actual), method comparison plot, then Task 3 "Did you forget?"
+- Limitation: parameters (k, c) chosen by reasoning; scratch checks looked at the test basket, so no parameter was picked by test score.
 - [ ] Tasks 3 to 6 + deliverables
 
 ## Notebook sections (from the brief)
