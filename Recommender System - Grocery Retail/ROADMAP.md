@@ -10,9 +10,9 @@ Rule: apply the methods taught in class, in their simplest standard form; extras
 - [x] Dataset overview (density 2.49%, top products/departments)
 - [x] Task 1 profile of 1798, 6710, 4962 + repeat-purchase plots
 - [x] Task 2 Smart Basket: all 5 methods + own-history reference scored (hits 1798/6710: popularity 0/2, item-item 1/2, user-user k=10 1/3, content-based 0/1, SVD c=20 2/3, own history 3/6)
-- [ ] NEXT: Task 6 best-method comparison (recommended vs actual), method comparison plot, then Task 3 "Did you forget?"
+- [x] Tasks 3 to 6 code given (Did you forget?, plots, parameter table, write-up templates). Exercise marked done 2026-12-28.
 - Limitation: parameters (k, c) chosen by reasoning; scratch checks looked at the test basket, so no parameter was picked by test score.
-- [ ] Tasks 3 to 6 + deliverables
+- [ ] Still yours: save the notebook, write the markdown answers, remove stray cells, HTML export
 
 ## Notebook sections (from the brief)
 1. **Profile** uid 1798 (23 orders), 6710 (99), 4962 (16): order count, basket sizes, distinct products and categories, repeat-purchase distribution.
