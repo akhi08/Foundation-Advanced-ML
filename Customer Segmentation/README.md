@@ -1,6 +1,6 @@
 # Customer Segmentation
 
-Source brief: `Dump/Customer Segmentation Exercise.pdf` (local only).
+Source brief: `Dump/Customer Segmentation Exercise/Customer Segmentation Exercise.pdf` (local only).
 
 ## Problem
 TBD

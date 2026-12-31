@@ -22,3 +22,6 @@ __pycache__/
 
 # Claude Code context files (local only)
 CLAUDE.md
+
+# Course material condensed from slides and class sessions (local only)
+COURSE_CONTEXT.md
